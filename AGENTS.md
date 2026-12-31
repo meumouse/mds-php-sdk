@@ -2,6 +2,15 @@
 
 Working guide for the **MDS PHP SDK** — a WordPress PHP library that gives plugins/themes licensing, signed update checks, version rollback, and anti-piracy while talking to the MDS API. Read this before editing. For usage/consumption, see the [README.md](README.md).
 
+## Working principles
+
+Behavioral rules for every task, adapted from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on common LLM coding mistakes. They favor caution over speed; for trivial tasks, use judgment.
+
+1. **Think before coding.** State your assumptions explicitly. If the request has more than one reading, lay them out instead of picking one silently. If a simpler approach exists, say so and push back when warranted. If something is unclear, stop, name what is confusing, and ask.
+2. **Simplicity first.** Write the minimum code that solves the problem: no features beyond what was asked, no abstractions for single-use code, no unrequested configurability, no error handling for impossible scenarios. If 200 lines could be 50, rewrite it.
+3. **Surgical changes.** Touch only what the task needs. Don't "improve" adjacent code, comments or formatting, don't refactor what isn't broken, and match the existing style. Remove imports/variables/functions that *your* change left unused; mention pre-existing dead code instead of deleting it. Every changed line should trace back to the request.
+4. **Goal-driven execution.** Turn the task into a verifiable goal before starting ("fix the bug" → write a test that reproduces it, then make it pass; "refactor X" → tests pass before and after). For multi-step work, state a short plan with a check per step (`1. [step] → verify: [check]`). The task is done only when `composer test` and `composer analyse` pass.
+
 ## Stack
 
 PHP 7.4+ · WordPress 5.8+ · `ext-sodium` (ed25519) · `ext-json` · PSR-4 (`MeuMouse\MDS\SDK\` → `src/`) · PHPUnit 9 + Brain Monkey · PHPStan level 5 (+ WordPress extension). **Zero runtime dependencies.**
